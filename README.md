@@ -29,8 +29,10 @@ instead: a store client of your own, pointed at the catalog the toolbox is conne
 
 - `electron-builder` in `devDependencies`, and a `package-lock.json`;
 - the version in `package.json` (the toolbox's *Release* bumps it there);
-- optionally a `check` script (tests that need no display) and a `build` script: the
-  pipeline runs them before packaging when they exist.
+- a TypeScript app sets `entry: tsc` in the marker: the pipeline compiles it with
+  `tsc -p tsconfig.build.json` and bundles `src/preload/preload.ts` and `src/renderer/main.ts`
+  with esbuild; `typecheck: tsc` and `lint: eslint` turn the checks on. The app's npm
+  scripts and electron-builder hooks do not run in the CI.
 
 The pipeline builds a Linux AppImage (`<name>-<version>-linux-x64.zip`, always) and a
 Windows NSIS installer (`<name>-<version>-win-x64.zip`, through Wine on an x86_64 CI agent).
@@ -41,12 +43,12 @@ The builder image is `git.teletypegames.org/build/electron-builder`:
 
 ## Makefile contract
 
-The Makefile has the targets every WarpEngine template shares: `build`, `run`, `check` (the CI's check step runs it in the builder image),
+The Makefile has the targets every WarpEngine template shares: `build`, `run`, `check` (local checks; the CI runs only the checks the marker turns on),
 `clean` and `mac-release` (the macOS zips, built and released on a Mac). `warp-engine check makefile` of the
 [WarpEngine CLI](https://wiki.teletypegames.org/godoc/warp-engine-cli/latest/cmd/warp-engine/)
 checks a project against it. `check` runs the `check` script of
-`package.json` when there is one; the pipeline runs it itself (`check: false` in the
-platform's template), so the CI does not call `make check`.
+`package.json` when there is one, locally; the CI runs none of the app's scripts (see the
+marker options below).
 
 ## macOS packages
 
