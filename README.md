@@ -17,6 +17,7 @@ HTML game that wants a window of its own.
   and `run (Electron)` (`npm start` on this computer).
 - `hello/` — a minimal Hello World app: `package.json` with `electron` and `electron-builder`
   pinned, its `package-lock.json` (the pipeline runs `npm ci`), `main.js`, `index.html`.
+- `example-claude.md` → `CLAUDE.md` and `example-assets-readme.md` → `assets_src/README.md`: a new game's graphics are `.aseprite` sources in `assets_src/` that WarpEngine Paint exports (`warpengine-paint`, the ttg plugin's `we-game-graphics` skill); never hand-written graphics data
 - `warp-template.json` — what the WarpEngine Toolbox's *New Game* copies from this repo
   ("Start from the template only"), with the app's name, title, author and description
   filled in. The toolbox writes `.woodpecker.yaml`, `metadata.json` and `README.md` itself.
