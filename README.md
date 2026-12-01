@@ -20,7 +20,7 @@ HTML game that wants a window of its own.
 - `example-claude.md` → `CLAUDE.md` and `example-assets-readme.md` → `assets_src/README.md`: a new game's graphics are `.aseprite` sources in `assets_src/` that WarpEngine Paint exports (`warpengine-paint`, the ttg plugin's `we-game-graphics` skill); never hand-written graphics data
 - `warp-template.json` — what the WarpEngine Toolbox's *New Game* copies from this repo
   ("Start from the template only"), with the app's name, title, author and description
-  filled in. The toolbox writes `.woodpecker.yaml`, `metadata.json` and `README.md` itself.
+  filled in. The toolbox writes `.woodpecker.yaml`, `we.metadata.json` and `README.md` itself.
   The Hello World files are `templateOnly`: starting from the demo leaves them out.
 
 *Start from the demo* gives the [WarpEngine Desktop](https://git.teletypegames.org/stores/we-desktop)
